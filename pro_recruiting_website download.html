@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pro Recruiting – Elite Highlight Videos</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{--navy:#0a0e1a;--dark:#0f1525;--blue:#1e6fff;--gold:#f5c518;--light:#e8eaf0;--gray:#8892a4;--card:#151c2e;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--navy);color:var(--light);font-family:'Inter',sans-serif;}
+  nav{position:fixed;top:0;width:100%;z-index:100;background:rgba(10,14,26,0.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(30,111,255,0.15);padding:0 5%;}
+  .nav-inner{max-width:1200px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;height:68px;}
+  .logo{font-family:'Oswald',sans-serif;font-size:1.5rem;font-weight:700;color:#fff;letter-spacing:1px;display:flex;align-items:center;gap:8px;}
+  .logo span{color:var(--blue);}
+  .nav-links{display:flex;gap:2rem;list-style:none;}
+  .nav-links a{color:var(--gray);text-decoration:none;font-size:.9rem;font-weight:500;transition:color .2s;}
+  .nav-links a:hover{color:#fff;}
+  .nav-cta{background:var(--blue);color:#fff;padding:.55rem 1.3rem;border-radius:6px;font-weight:600;font-size:.9rem;text-decoration:none;}
+  .nav-cta:hover{background:#1558d6;}
+  .hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 5% 60px;position:relative;overflow:hidden;}
+  .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,rgba(30,111,255,0.18) 0%,transparent 65%),radial-gradient(ellipse at 80% 80%,rgba(245,197,24,0.07) 0%,transparent 50%);}
+  .hero-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(30,111,255,0.05) 1px,transparent 1px),linear-gradient(90deg,rgba(30,111,255,0.05) 1px,transparent 1px);background-size:60px 60px;}
+  .hero-content{position:relative;max-width:860px;}
+  .hero-badge{display:inline-block;background:rgba(30,111,255,0.15);border:1px solid rgba(30,111,255,0.4);color:var(--blue);padding:.4rem 1rem;border-radius:50px;font-size:.8rem;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:1.5rem;}
+  .hero h1{font-family:'Oswald',sans-serif;font-size:clamp(2.8rem,7vw,5.2rem);font-weight:700;line-height:1.05;margin-bottom:1.2rem;text-transform:uppercase;}
+  .hero h1 span{color:var(--blue);}
+  .hero p{font-size:clamp(1rem,2vw,1.2rem);color:var(--gray);max-width:580px;margin:0 auto 2.5rem;line-height:1.7;}
+  .hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{background:var(--blue);color:#fff;padding:.85rem 2rem;border-radius:8px;font-weight:700;font-size:1rem;text-decoration:none;transition:all .2s;border:none;cursor:pointer;}
+  .btn-primary:hover{background:#1558d6;transform:translateY(-2px);}
+  .btn-secondary{background:transparent;color:#fff;padding:.85rem 2rem;border-radius:8px;font-weight:600;font-size:1rem;text-decoration:none;border:1px solid rgba(255,255,255,0.25);transition:all .2s;}
+  .hero-stats{display:flex;gap:3rem;justify-content:center;margin-top:4rem;flex-wrap:wrap;}
+  .stat-num{font-family:'Oswald',sans-serif;font-size:2.2rem;font-weight:700;color:var(--blue);}
+  .stat-label{font-size:.8rem;color:var(--gray);text-transform:uppercase;letter-spacing:1px;}
+  section{padding:90px 5%;}
+  .container{max-width:1200px;margin:0 auto;}
+  .section-tag{font-size:.75rem;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--blue);margin-bottom:.8rem;}
+  .section-title{font-family:'Oswald',sans-serif;font-size:clamp(1.9rem,4vw,2.8rem);font-weight:700;text-transform:uppercase;margin-bottom:1rem;}
+  .section-sub{color:var(--gray);font-size:1rem;line-height:1.7;max-width:560px;}
+  .what{background:var(--dark);}
+  .what-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-top:3.5rem;}
+  .video-wrap{border-radius:16px;overflow:hidden;border:1px solid rgba(30,111,255,0.2);aspect-ratio:16/9;background:#000;}
+  .video-wrap iframe{display:block;width:100%;height:100%;min-height:280px;}
+  .what-features{display:flex;flex-direction:column;gap:1.5rem;}
+  .feature-item{display:flex;gap:1rem;align-items:flex-start;}
+  .feature-icon{width:44px;height:44px;border-radius:10px;background:rgba(30,111,255,0.12);border:1px solid rgba(30,111,255,0.25);display:flex;align-items:center;justify-content:center;font-size:1.2rem;flex-shrink:0;}
+  .feature-title{font-weight:600;margin-bottom:.25rem;}
+  .feature-desc{font-size:.9rem;color:var(--gray);line-height:1.6;}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:1.5rem;margin-top:3.5rem;}
+  .why-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:2rem;transition:border-color .2s,transform .2s;}
+  .why-card:hover{border-color:rgba(30,111,255,0.4);transform:translateY(-4px);}
+  .why-icon{font-size:2rem;margin-bottom:1rem;}
+  .why-title{font-family:'Oswald',sans-serif;font-size:1.15rem;font-weight:600;margin-bottom:.5rem;text-transform:uppercase;}
+  .why-desc{font-size:.88rem;color:var(--gray);line-height:1.6;}
+  .how{background:var(--dark);}
+  .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3.5rem;position:relative;}
+  .steps::before{content:'';position:absolute;top:36px;left:calc(16.66% + 1rem);right:calc(16.66% + 1rem);height:2px;background:linear-gradient(90deg,var(--blue),var(--gold));z-index:0;}
+  .step{text-align:center;position:relative;z-index:1;}
+  .step-num{width:72px;height:72px;border-radius:50%;background:var(--blue);display:flex;align-items:center;justify-content:center;font-family:'Oswald',sans-serif;font-size:1.6rem;font-weight:700;margin:0 auto 1.2rem;}
+  .step:nth-child(2) .step-num{background:linear-gradient(135deg,var(--blue),#7c3aed);}
+  .step:nth-child(3) .step-num{background:var(--gold);color:var(--navy);}
+  .step-title{font-family:'Oswald',sans-serif;font-size:1.1rem;font-weight:600;text-transform:uppercase;margin-bottom:.5rem;}
+  .step-desc{font-size:.88rem;color:var(--gray);line-height:1.6;}
+  .pricing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:2rem;margin-top:3.5rem;max-width:700px;margin-left:auto;margin-right:auto;}
+  .price-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:18px;padding:2.5rem;text-align:center;position:relative;transition:transform .2s;}
+  .price-card.popular{border-color:var(--blue);box-shadow:0 0 40px rgba(30,111,255,0.2);}
+  .price-card:hover{transform:translateY(-6px);}
+  .popular-badge{position:absolute;top:-14px;left:50%;transform:translateX(-50%);background:var(--blue);color:#fff;padding:.3rem 1rem;border-radius:50px;font-size:.75rem;font-weight:700;letter-spacing:1px;text-transform:uppercase;white-space:nowrap;}
+  .price-name{font-family:'Oswald',sans-serif;font-size:1.3rem;font-weight:700;text-transform:uppercase;margin-bottom:.5rem;}
+  .price-amount{font-family:'Oswald',sans-serif;font-size:3.5rem;font-weight:700;color:var(--blue);line-height:1;}
+  .price-amount span{font-size:1.2rem;vertical-align:top;margin-top:.5rem;display:inline-block;}
+  .price-plays{color:var(--gray);font-size:.9rem;margin:.5rem 0 1.5rem;}
+  .price-features{list-style:none;text-align:left;margin-bottom:2rem;}
+  .price-features li{padding:.45rem 0;font-size:.9rem;color:var(--gray);border-bottom:1px solid rgba(255,255,255,0.05);display:flex;gap:.6rem;align-items:center;}
+  .price-features li::before{content:'✓';color:var(--blue);font-weight:700;flex-shrink:0;}
+  .price-btn{width:100%;background:var(--blue);color:#fff;padding:.85rem;border-radius:8px;font-weight:700;font-size:1rem;border:none;cursor:pointer;transition:background .2s;}
+  .price-btn:hover{background:#1558d6;}
+  .price-card:not(.popular) .price-btn{background:rgba(30,111,255,0.12);border:1px solid rgba(30,111,255,0.3);}
+  .testimonials{background:var(--dark);}
+  .test-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1.5rem;margin-top:3.5rem;}
+  .test-card{background:var(--card);border:1px solid rgba(255,255,255,0.07);border-radius:14px;padding:1.8rem;}
+  .stars{color:var(--gold);font-size:1rem;margin-bottom:1rem;letter-spacing:2px;}
+  .test-text{font-size:.92rem;color:var(--light);line-height:1.7;margin-bottom:1.2rem;font-style:italic;}
+  .test-author{display:flex;align-items:center;gap:.8rem;}
+  .test-avatar{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--blue),#7c3aed);display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;}
+  .test-name{font-weight:600;font-size:.9rem;}
+  .test-sport{font-size:.8rem;color:var(--gray);}
+  #contact{background:linear-gradient(135deg,rgba(30,111,255,0.08) 0%,rgba(10,14,26,1) 60%);}
+  .form-wrap{max-width:640px;margin:3.5rem auto 0;background:var(--card);border:1px solid rgba(30,111,255,0.2);border-radius:18px;padding:2.5rem;}
+  .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:1rem;}
+  .form-group{display:flex;flex-direction:column;gap:.4rem;}
+  .form-group.full{grid-column:1/-1;}
+  label{font-size:.8rem;font-weight:600;color:var(--gray);text-transform:uppercase;letter-spacing:.5px;}
+  input,select,textarea{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.1);border-radius:8px;padding:.75rem 1rem;color:#fff;font-size:.95rem;font-family:'Inter',sans-serif;transition:border-color .2s;outline:none;}
+  input:focus,select:focus,textarea:focus{border-color:var(--blue);}
+  select option{background:var(--dark);color:#fff;}
+  textarea{resize:vertical;min-height:90px;}
+  .submit-btn{width:100%;background:var(--blue);color:#fff;padding:1rem;border-radius:8px;font-weight:700;font-size:1.05rem;border:none;cursor:pointer;margin-top:1rem;transition:all .2s;}
+  .submit-btn:hover{background:#1558d6;}
+  .form-note{text-align:center;font-size:.8rem;color:var(--gray);margin-top:.8rem;}
+  .success-msg{display:none;text-align:center;padding:2rem;color:#4ade80;}
+  footer{background:#060810;border-top:1px solid rgba(255,255,255,0.06);padding:2.5rem 5%;text-align:center;}
+  .footer-logo{font-family:'Oswald',sans-serif;font-size:1.4rem;font-weight:700;margin-bottom:.5rem;display:flex;align-items:center;justify-content:center;gap:8px;}
+  .footer-logo span{color:var(--blue);}
+  .footer-tagline{font-size:.85rem;color:var(--gray);margin-bottom:1.2rem;}
+  .footer-links{display:flex;gap:1.5rem;justify-content:center;margin-bottom:1.2rem;flex-wrap:wrap;}
+  .footer-links a{color:var(--gray);text-decoration:none;font-size:.85rem;}
+  .footer-links a:hover{color:#fff;}
+  .footer-copy{font-size:.8rem;color:rgba(255,255,255,0.2);}
+  @media(max-width:768px){
+    .nav-links{display:none;}
+    .what-grid{grid-template-columns:1fr;}
+    .steps{grid-template-columns:1fr;}
+    .steps::before{display:none;}
+    .form-grid{grid-template-columns:1fr;}
+    .hero-stats{gap:2rem;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">
+      <img src="https://drive.google.com/thumbnail?id=1cQ2KhbW3A_JOSTt8p2NiPU0zc9H2IQRZ&sz=w200" alt="Pro Recruiting Logo" style="height:50px;width:auto;">
+    </div>
+    <ul class="nav-links">
+      <li><a href="#what">Services</a></li>
+      <li><a href="#why">Why Us</a></li>
+      <li><a href="#how">Process</a></li>
+      <li><a href="#pricing">Pricing</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Get Your Free Quote</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">🎬 Elite Scouting Reels</div>
+    <h1>Your Best Plays,<br><span>Professionally</span> Polished.</h1>
+    <p>We turn your raw game footage into broadcast-quality recruiting highlight videos that get noticed by college coaches. Any sport. Unbeatable prices. No outsourcing.</p>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">Get Your Free Quote</a>
+      <a href="#pricing" class="btn-secondary">View Pricing</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-num">Any</div><div class="stat-label">Sport</div></div>
+      <div class="stat"><div class="stat-num">$75</div><div class="stat-label">Starting At</div></div>
+      <div class="stat"><div class="stat-num">100%</div><div class="stat-label">In-House Editing</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="what" id="what">
+  <div class="container">
+    <div class="what-grid">
+      <div>
+        <div class="section-tag">What We Do</div>
+        <h2 class="section-title">Game Footage → <span style="color:var(--blue)">Elite Scouting Reel</span></h2>
+        <p class="section-sub">We take your raw game footage and craft a polished, professional highlight video that showcases your top plays — exactly the way college coaches want to see them.</p>
+        <div class="what-features" style="margin-top:2rem;">
+          <div class="feature-item">
+            <div class="feature-icon">🎞️</div>
+            <div><div class="feature-title">Professional Editing</div><div class="feature-desc">Clean cuts, smooth transitions, and dynamic pacing that keeps coaches watching.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🎨</div>
+            <div><div class="feature-title">Cinematic Color Grading</div><div class="feature-desc">Professional LUTs applied to each clip for broadcast-quality color and clarity.</div></div>
+          </div>
+          <div class="feature-item">
+            <div class="feature-icon">🏆</div>
+            <div><div class="feature-title">Coach-Ready Format</div><div class="feature-desc">Delivered in the format coaches expect — optimized for film review and recruiting platforms.</div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="video-wrap">
+          <iframe src="https://drive.google.com/file/d/1mIVCFO5NBaA5MRZX1GtyTzNCl-wty3P4/preview" width="100%" height="100%" allow="autoplay; encrypted-media" allowfullscreen frameborder="0" style="min-height:280px;"></iframe>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why">
+  <div class="container">
+    <div class="section-tag">Why Pro Recruiting</div>
+    <h2 class="section-title">The Advantage That Gets <span style="color:var(--blue)">You Noticed</span></h2>
+    <div class="why-grid">
+      <div class="why-card"><div class="why-icon">💰</div><div class="why-title">Better Prices</div><div class="why-desc">Premium quality at prices that beat the mainstream competition — starting at just $75.</div></div>
+      <div class="why-card"><div class="why-icon">🎬</div><div class="why-title">No Outsourcing</div><div class="why-desc">Each video is edited in-house by our team. No overseas freelancers. No quality surprises.</div></div>
+      <div class="why-card"><div class="why-icon">🎯</div><div class="why-title">One Stop Shop</div><div class="why-desc">Submit your footage, we handle everything. No back-and-forth with multiple vendors.</div></div>
+      <div class="why-card"><div class="why-icon">🎨</div><div class="why-title">Pro Color Grading</div><div class="why-desc">Cinematic LUTs applied to each clip — your footage looks sharp, vivid, and broadcast-quality.</div></div>
+      <div class="why-card"><div class="why-icon">🏈</div><div class="why-title">Any Sport</div><div class="why-desc">Football, basketball, baseball, soccer, lacrosse — if you play it, we can highlight it.</div></div>
+      <div class="why-card"><div class="why-icon">⚡</div><div class="why-title">Fast Turnaround</div><div class="why-desc">Quick delivery so you can get your reel in front of coaches during active recruiting windows.</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="how" id="how">
+  <div class="container">
+    <div style="text-align:center;">
+      <div class="section-tag">The Process</div>
+      <h2 class="section-title">Simple. Fast. <span style="color:var(--blue)">Effective.</span></h2>
+    </div>
+    <div class="steps">
+      <div class="step"><div class="step-num">1</div><div class="step-title">Submit Your Footage</div><div class="step-desc">Fill out our quick form and upload or share your game footage. Tell us which plays you want highlighted.</div></div>
+      <div class="step"><div class="step-num">2</div><div class="step-title">We Edit & Polish</div><div class="step-desc">Our in-house editors craft your reel with pro color grading, clean cuts, and coach-ready formatting.</div></div>
+      <div class="step"><div class="step-num">3</div><div class="step-title">Get Recruited</div><div class="step-desc">Receive your finished highlight video, ready to send to college coaches and post to recruiting platforms.</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="pricing">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Pricing</div>
+    <h2 class="section-title">Simple, <span style="color:var(--blue)">Transparent</span> Pricing</h2>
+    <p class="section-sub" style="margin:0 auto;">No hidden fees. No upsells. Just professional highlight videos at prices that make sense.</p>
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-name">Starter Reel</div>
+        <div class="price-amount"><span>$</span>75</div>
+        <div class="price-plays">12 Highlight Plays</div>
+        <ul class="price-features">
+          <li>12 of your best plays</li>
+          <li>Professional editing</li>
+          <li>Cinematic color grading</li>
+          <li>Coach-ready format</li>
+          <li>In-house editing</li>
+        </ul>
+        <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+      <div class="price-card popular">
+        <div class="popular-badge">Most Popular</div>
+        <div class="price-name">Elite Reel</div>
+        <div class="price-amount"><span>$</span>135</div>
+        <div class="price-plays">25 Highlight Plays</div>
+        <ul class="price-features">
+          <li>25 of your best plays</li>
+          <li>Professional editing</li>
+          <li>Cinematic color grading</li>
+          <li>Coach-ready format</li>
+          <li>In-house editing</li>
+        </ul>
+        <button class="price-btn" onclick="document.getElementById('contact').scrollIntoView({behavior:'smooth'})">Get Started</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+
+<section id="contact">
+  <div class="container" style="text-align:center;">
+    <div class="section-tag">Get Started</div>
+    <h2 class="section-title">Ready to Get <span style="color:var(--blue)">Recruited?</span></h2>
+    <p class="section-sub" style="margin:0 auto;">Fill out the form below and we'll reach out with your free quote within 24 hours.</p>
+    <div class="form-wrap">
+      <div id="form-content">
+        <div class="form-grid">
+          <div class="form-group"><label>First Name</label><input type="text" id="fname" placeholder="John"></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="lname" placeholder="Smith"></div>
+          <div class="form-group"><label>Email Address</label><input type="email" id="email" placeholder="you@email.com"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" id="phone" placeholder="(555) 000-0000"></div>
+          <div class="form-group"><label>Sport</label><input type="text" id="sport" placeholder="Football, Basketball, Soccer..."></div>
+          <div class="form-group"><label>Graduation Year</label><select id="grad"><option value="">Select Year</option><option>2025</option><option>2026</option><option>2027</option><option>2028</option><option>2029</option></select></div>
+          <div class="form-group full"><label>Package Interest</label><select id="pkg"><option value="">Select a Package</option><option>Starter Reel – 12 Plays ($75)</option><option>Elite Reel – 25 Plays ($135)</option><option>Not Sure Yet</option></select></div>
+          <div class="form-group full"><label>Anything else you'd like us to know?</label><textarea id="notes" placeholder="Tell us about your footage, goals, timeline..."></textarea></div>
+        </div>
+        <button class="submit-btn" onclick="handleSubmit()">🎬 Get My Free Quote</button>
+        <form id="formspree" action="https://formspree.io/f/xgorozpb" method="POST" style="display:none;">
+          <input type="hidden" name="First Name" id="f_fname">
+          <input type="hidden" name="Last Name" id="f_lname">
+          <input type="hidden" name="Email" id="f_email">
+          <input type="hidden" name="Phone" id="f_phone">
+          <input type="hidden" name="Sport" id="f_sport">
+          <input type="hidden" name="Graduation Year" id="f_grad">
+          <input type="hidden" name="Package" id="f_pkg">
+          <input type="hidden" name="Notes" id="f_notes">
+        </form>
+        <div class="form-note">We'll respond within 24 hours. No spam, ever.</div>
+        <div style="margin-top:1.5rem;padding-top:1.5rem;border-top:1px solid rgba(255,255,255,0.07);color:var(--gray);font-size:.9rem;">
+          Or email us directly at <a href="mailto:prorecruitingbyleo@gmail.com" style="color:var(--blue);text-decoration:none;font-weight:600;">prorecruitingbyleo@gmail.com</a>
+        </div>
+        <div style="margin-top:1.2rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+
+          <a href="https://cash.app/$LeoMenchetti" target="_blank" style="display:inline-flex;align-items:center;gap:.6rem;background:#00D632;color:#fff;padding:.75rem 1.5rem;border-radius:8px;font-weight:700;font-size:.95rem;text-decoration:none;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M20.067 3.933A11.98 11.98 0 0 0 12 0a11.98 11.98 0 0 0-8.067 3.933A11.98 11.98 0 0 0 0 12a11.98 11.98 0 0 0 3.933 8.067A11.98 11.98 0 0 0 12 24a11.98 11.98 0 0 0 8.067-3.933A11.98 11.98 0 0 0 24 12a11.98 11.98 0 0 0-3.933-8.067zM13.5 17.5v1a.5.5 0 0 1-.5.5h-2a.5.5 0 0 1-.5-.5v-1.05A5.006 5.006 0 0 1 7 13h2a3 3 0 0 0 3 3h1a1.5 1.5 0 0 0 0-3h-2a3.5 3.5 0 0 1 0-7V5a.5.5 0 0 1 .5-.5H13a.5.5 0 0 1 .5.5v1.05A4.994 4.994 0 0 1 17 10h-2a3 3 0 0 0-3-3h-1a1.5 1.5 0 0 0 0 3h2a3.5 3.5 0 0 1 0 7z"/></svg>
+            Cash App — $LeoMenchetti
+          </a>
+          <a href="https://venmo.com/leomenchetti" target="_blank" style="display:inline-flex;align-items:center;gap:.6rem;background:#3D95CE;color:#fff;padding:.75rem 1.5rem;border-radius:8px;font-weight:700;font-size:.95rem;text-decoration:none;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="white"><path d="M19.5 2C20.6 4.3 21 6.4 21 9c0 6.5-5.6 14.9-10.1 21H3.5L0 3.4l7.4-.7 1.8 14.2C11.3 13.3 13.5 7 13.5 3.2c0-1.9.3-3.2.9-4.2L19.5 2z"/></svg>
+            Venmo — @leomenchetti
+          </a>
+        </div>
+      </div>
+      <div class="success-msg" id="success-msg">
+        <div style="font-size:3rem;margin-bottom:.5rem;">✅</div>
+        <h3 style="font-family:'Oswald',sans-serif;font-size:1.5rem;margin-bottom:.5rem;">You're All Set!</h3>
+        <p style="color:var(--gray);">Thanks for reaching out! We'll review your info and get back to you within 24 hours with your free quote.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">
+    <img src="https://drive.google.com/thumbnail?id=1cQ2KhbW3A_JOSTt8p2NiPU0zc9H2IQRZ&sz=w200" alt="Pro Recruiting Logo" style="height:50px;width:auto;">
+  </div>
+  <div class="footer-tagline">Your best plays, professionally polished.</div>
+  <div class="footer-links">
+    <a href="#what">Services</a><a href="#why">Why Us</a><a href="#how">Process</a><a href="#pricing">Pricing</a><a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Pro Recruiting. All rights reserved.</div>
+</footer>
+
+<script>
+function handleSubmit(){
+  const fname=document.getElementById('fname').value.trim();
+  const email=document.getElementById('email').value.trim();
+  const phone=document.getElementById('phone').value.trim();
+  if(!fname||!email||!phone){alert('Please fill in at least your name, email, and phone number.');return;}
+  const data=new FormData();
+  data.append('First Name',fname);
+  data.append('Last Name',document.getElementById('lname').value.trim());
+  data.append('Email',email);
+  data.append('Phone',phone);
+  data.append('Sport',document.getElementById('sport').value.trim());
+  data.append('Graduation Year',document.getElementById('grad').value);
+  data.append('Package',document.getElementById('pkg').value);
+  data.append('Notes',document.getElementById('notes').value.trim());
+  fetch('https://formspree.io/f/xgorozpb',{method:'POST',body:data,headers:{'Accept':'application/json'}})
+  .then(r=>{
+    if(r.ok){
+      document.getElementById('form-content').style.display='none';
+      document.getElementById('success-msg').style.display='block';
+    } else {
+      alert('Something went wrong. Please email us at prorecruitingbyleo@gmail.com');
+    }
+  }).catch(()=>alert('Something went wrong. Please email us at prorecruitingbyleo@gmail.com'));
+}
+</script>
+</body>
+</html>
